@@ -12,7 +12,7 @@
 #   1. a screen-only stylesheet (manual.css is print CSS — A4, 9.6pt, white
 #      paper — which is unreadable on a phone and jarring next to the site)
 #   2. a "back to the manual index" bar, since a reader arriving from the web
-#      has no other way out of a 19-page document
+#      has no other way out of a long document
 #
 # manual-screen.css is website-owned and NOT overwritten. It is wrapped in
 # @media screen so it cannot reach the PDFs.
@@ -53,7 +53,10 @@ done
 # have no business on a web server.
 cp "$SRC/assets/hyperpipes_title_clean.png" "$DST/assets/"
 cp "$SRC/assets/Orbitron.ttf" "$SRC/assets/Exo2.ttf" "$SRC/assets/OFL_LICENSE.txt" "$DST/assets/"
-echo "  assets/ (title art, 2 fonts, font licence)"
+# The game pictures (29 Dec 2026). Emptied first, so a picture the manual no longer uses goes away.
+rm -rf "$DST/assets/shots" && mkdir -p "$DST/assets/shots"
+cp "$SRC"/assets/shots/*.jpg "$DST/assets/shots/"
+echo "  assets/ (title art, 2 fonts, font licence, $(ls "$DST/assets/shots" | wc -l | tr -d ' ') pictures)"
 
 echo "Adapting for screen:"
 python3 - "$DST" <<'PY'
